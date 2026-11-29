@@ -1,4 +1,4 @@
-# Acme Assistant: internal employee helpdesk bot (demo)
+# WorkWise Assistant: internal employee helpdesk bot (demo)
 
 A working prototype of a company assistant that can:
 - **Answer policy questions** from internal documents (ChromaDB vector search, with citations)
