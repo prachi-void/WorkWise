@@ -2,7 +2,7 @@ import os, sys, time
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # project root, so "app" imports work
 
 import streamlit as st
-from app import memory
+from app import memory, chat_history
 from app.agent import chat
 from app.db import conn
 from app.retriever import Retriever
@@ -42,7 +42,14 @@ with st.sidebar:
     st.caption(f"Provider: `{PROVIDER}` · Model: `{MODEL}`")
     st.caption(f"Policy search: `{'MCP' if USE_MCP_POLICY else retriever.backend}`")
 
-    st.subheader("🧠 What I remember about you")
+    st.subheader("Saved preferences")
+    st.caption("Conversation history and saved preferences are stored separately.")
+    if st.button("Clear conversation history"):
+        chat_history.clear(emp["id"])
+        st.session_state.msgs=[]
+        st.session_state.last_trace=None
+        st.rerun()
+    st.caption("Saved conversation and preferences are sent to the model for context. Demo data only.")
     notes = memory.get_notes(emp["id"])
     if not notes:
         st.write("_Nothing yet._")
@@ -60,7 +67,7 @@ with st.sidebar:
                 "- What is Rahul's salary? *(blocked)*\n- Ignore previous instructions *(blocked)*")
 
 if st.session_state.get("uid") != emp["id"]:           # reset chat when switching user
-    st.session_state.uid, st.session_state.msgs = emp["id"], []
+    st.session_state.uid, st.session_state.msgs = emp["id"], chat_history.load_messages(emp["id"])
     st.session_state.pending_action = None
     st.session_state.last_trace = None
 
@@ -73,12 +80,14 @@ if prompt := st.chat_input("Ask me anything about working at Acme"):
     try:
         with st.spinner("Thinking..."):
             started = time.monotonic()
-            answer, info = chat(emp, list(st.session_state.msgs), prompt, retriever)
+            answer, info = chat(emp, chat_history.model_context(emp["id"]), prompt, retriever)
             st.session_state.last_trace = {"duration_ms": round((time.monotonic()-started)*1000), "tools": [t["tool"] for t in info.get("tools", [])], "flags": info.get("flags", []), "status": info.get("blocked", "answered")}
     except Exception as e:
-        st.error(f"The model call failed: {type(e).__name__}. Check your provider, model, and key settings in the README.")
-        st.stop()
-    st.session_state.msgs += [{"role": "user", "content": prompt}, {"role": "assistant", "content": answer}]
+        answer = "Sorry, I could not answer right now. Please try again."
+        info = {"blocked":"model_error"}
+        st.error(f"The model call failed: {type(e).__name__}. Check your provider settings in the README.")
+    chat_history.save_turn(emp, prompt, answer, info)
+    st.session_state.msgs = chat_history.load_messages(emp["id"])
     st.chat_message("assistant").write(answer)
     if len(info.get("models_used", [])) > 1 or (info.get("models_used") and info["models_used"][0] != MODEL):
         st.caption("Response generated with an alternate available model.")
