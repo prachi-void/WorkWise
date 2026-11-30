@@ -1,4 +1,4 @@
-# Acme Assistant
+# WorkWise Assistant
 
 An employee helpdesk prototype for policy questions, leave, expenses, and IT support. It combines Groq tool calling, versioned policy retrieval, MCP tools, and a LangGraph leave-check workflow. Company policies and employee records are synthetic.
 
