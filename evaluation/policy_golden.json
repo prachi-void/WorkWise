@@ -1,0 +1,182 @@
+[
+  {
+    "id": 1,
+    "question": "How many annual leave days can be carried forward?",
+    "expected_doc": "Leave Policy",
+    "expected_section": "Annual (Earned) Leave"
+  },
+  {
+    "id": 2,
+    "question": "How much annual leave is credited?",
+    "expected_doc": "Leave Policy",
+    "expected_section": "Annual (Earned) Leave"
+  },
+  {
+    "id": 3,
+    "question": "When do excess carried-forward days lapse?",
+    "expected_doc": "Leave Policy",
+    "expected_section": "Annual (Earned) Leave"
+  },
+  {
+    "id": 4,
+    "question": "How many sick leave days per year?",
+    "expected_doc": "Leave Policy",
+    "expected_section": "Sick Leave"
+  },
+  {
+    "id": 5,
+    "question": "When is a medical certificate required?",
+    "expected_doc": "Leave Policy",
+    "expected_section": "Sick Leave"
+  },
+  {
+    "id": 6,
+    "question": "Can sick leave be carried forward?",
+    "expected_doc": "Leave Policy",
+    "expected_section": "Sick Leave"
+  },
+  {
+    "id": 7,
+    "question": "How many casual leave days are given?",
+    "expected_doc": "Leave Policy",
+    "expected_section": "Casual Leave"
+  },
+  {
+    "id": 8,
+    "question": "What is the maximum consecutive casual leave?",
+    "expected_doc": "Leave Policy",
+    "expected_section": "Casual Leave"
+  },
+  {
+    "id": 9,
+    "question": "How do I apply for planned leave?",
+    "expected_doc": "Leave Policy",
+    "expected_section": "How to Apply"
+  },
+  {
+    "id": 10,
+    "question": "How long does a manager have to decide a leave request?",
+    "expected_doc": "Leave Policy",
+    "expected_section": "How to Apply"
+  },
+  {
+    "id": 11,
+    "question": "What are hotel limits in Bengaluru?",
+    "expected_doc": "Business Travel Policy",
+    "expected_section": "Hotels"
+  },
+  {
+    "id": 12,
+    "question": "What is the hotel budget outside metro cities?",
+    "expected_doc": "Business Travel Policy",
+    "expected_section": "Hotels"
+  },
+  {
+    "id": 13,
+    "question": "When should I book a flight?",
+    "expected_doc": "Business Travel Policy",
+    "expected_section": "Booking"
+  },
+  {
+    "id": 14,
+    "question": "Can I fly business class for long flights?",
+    "expected_doc": "Business Travel Policy",
+    "expected_section": "Flights"
+  },
+  {
+    "id": 15,
+    "question": "What is the reimbursement rate for personal car travel?",
+    "expected_doc": "Business Travel Policy",
+    "expected_section": "Cab and Local Travel"
+  },
+  {
+    "id": 16,
+    "question": "How many days to submit an expense?",
+    "expected_doc": "Expense Reimbursement Policy",
+    "expected_section": "Submission Deadline"
+  },
+  {
+    "id": 17,
+    "question": "How much can be claimed for meals in metro cities?",
+    "expected_doc": "Expense Reimbursement Policy",
+    "expected_section": "Meal Allowance"
+  },
+  {
+    "id": 18,
+    "question": "Is alcohol reimbursable?",
+    "expected_doc": "Expense Reimbursement Policy",
+    "expected_section": "Meal Allowance"
+  },
+  {
+    "id": 19,
+    "question": "What is the monthly internet allowance?",
+    "expected_doc": "Expense Reimbursement Policy",
+    "expected_section": "Internet and Phone"
+  },
+  {
+    "id": 20,
+    "question": "Who approves an expense claim over 25000?",
+    "expected_doc": "Expense Reimbursement Policy",
+    "expected_section": "Approval Limits"
+  },
+  {
+    "id": 21,
+    "question": "When are approved expenses paid?",
+    "expected_doc": "Expense Reimbursement Policy",
+    "expected_section": "Reimbursement Timeline"
+  },
+  {
+    "id": 22,
+    "question": "What is the required password length?",
+    "expected_doc": "IT and Information Security Policy",
+    "expected_section": "Passwords and MFA"
+  },
+  {
+    "id": 23,
+    "question": "How do I report a lost laptop?",
+    "expected_doc": "IT and Information Security Policy",
+    "expected_section": "Lost or Stolen Devices"
+  },
+  {
+    "id": 24,
+    "question": "Can I use my personal laptop for internal systems?",
+    "expected_doc": "IT and Information Security Policy",
+    "expected_section": "Laptops and Devices"
+  },
+  {
+    "id": 25,
+    "question": "How should I report a phishing email?",
+    "expected_doc": "IT and Information Security Policy",
+    "expected_section": "Phishing"
+  },
+  {
+    "id": 26,
+    "question": "How many office days are required?",
+    "expected_doc": "Remote and Hybrid Work Policy",
+    "expected_section": "Hybrid Schedule"
+  },
+  {
+    "id": 27,
+    "question": "What are core work hours?",
+    "expected_doc": "Remote and Hybrid Work Policy",
+    "expected_section": "Core Hours"
+  },
+  {
+    "id": 28,
+    "question": "Can I work from another city in India?",
+    "expected_doc": "Remote and Hybrid Work Policy",
+    "expected_section": "Work From Anywhere"
+  },
+  {
+    "id": 29,
+    "question": "What is the limit for gifts from vendors?",
+    "expected_doc": "Code of Conduct",
+    "expected_section": "Gifts"
+  },
+  {
+    "id": 30,
+    "question": "How can I report harassment?",
+    "expected_doc": "Code of Conduct",
+    "expected_section": "Respectful Workplace"
+  }
+]
