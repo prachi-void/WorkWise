@@ -1,32 +1,71 @@
 # Acme Assistant
 
-A local employee-helpdesk demo with Groq tool calling, policy RAG, MCP policy/HR tools, a LangGraph leave check, and manager approvals. All people and policies are fictional. Demo login and access controls are not production security.
+An employee helpdesk prototype for policy questions, leave, expenses, and IT support. It combines Groq tool calling, versioned policy retrieval, MCP tools, and a LangGraph leave-check workflow. Company policies and employee records are synthetic.
 
-## Setup (Windows Command Prompt)
+## Workflow
 
-```cmd
-python -m venv .venv
-.venv\Scripts\activate
-pip install -r requirements.txt
-copy .env.example .env
-notepad .env
-python -m scripts.setup_demo_login
-python -m scripts.check_groq
-streamlit run app/streamlit_app.py
+```mermaid
+flowchart TD
+    A[Employee signs in] --> B[Streamlit chat]
+    B --> C[Input and access checks]
+    C --> D[Groq tool-calling agent]
+    D --> E[Policy search]
+    D --> F[Employee data]
+    D --> G[Leave eligibility]
+    D --> H[Public web search]
+    E --> I[Policy MCP or direct retriever]
+    I --> J[ChromaDB and keyword search]
+    F --> K[HR MCP or direct database tools]
+    K --> L[SQLite]
+    G --> M[LangGraph checks]
+    M --> L
+    J --> N[Tool results and evidence]
+    K --> N
+    M --> N
+    H --> N
+    N --> D
+    D --> O[Response and sources]
+    O --> B
 ```
 
-Add your `GROQ_API_KEY` to `.env` and keep it private. The login script lists demo employees and lets you set their passwords. To enable the optional MCP servers, set `USE_MCP_POLICY=1` and `USE_MCP_HR=1` in `.env`. Environment variables set in the terminal override `.env` values. Restart after configuration changes.
+Conversation history and saved preferences are stored in SQLite. The assistant sends recent eligible conversation turns and preference notes to the configured model for context. Leave requests and IT tickets are drafted and confirmed through separate interface forms; manager approvals update the demo database.
 
-## Memory and privacy
+## Tech stack
 
-Conversations are saved per employee in SQLite (`data/company.db`, table `chat_turns`) and restored on login. The latest 10 eligible turns and separately saved preferences are sent to the configured model as context. The sidebar can clear conversation history or preferences separately. Blocked prompts are replaced with a placeholder; common identifiers are redacted on a best-effort basis. Audit records are stored separately and are not cleared by the conversation button. This demo has no encryption at rest, production authentication, or comprehensive sensitive-data filtering: use synthetic data only.
+| Component | Technology |
+|---|---|
+| Language and interface | Python, Streamlit |
+| Model and orchestration | Groq API, tool calling, LangGraph |
+| Tool integration | MCP over local stdio |
+| Policy retrieval | ChromaDB, keyword search |
+| Employee data and memory | SQLite |
+| Testing and packaging | unittest, Docker, GitHub Actions |
 
-## Testing
+## Run on Windows
 
-```cmd
-set USE_CHROMA=0
-python -m unittest discover -s tests -p "test_*.py"
-python -m tests.smoke_test
-```
+1. Extract the project and open Command Prompt in the `acme-assistant` folder.
+2. Set up the environment:
 
-See `PROJECT_GUIDE.md` for the architecture, policy history, fallback behavior, and limitations. Policy versions and employee data are synthetic. The included `scripts.seed_db` deletes and recreates the database; back up any data before running it.
+   ```cmd
+   python -m venv .venv
+   .venv\Scripts\activate
+   pip install -r requirements.txt
+   ```
+
+3. For a new setup, create and edit the configuration file:
+
+   ```cmd
+   copy .env.example .env
+   notepad .env
+   ```
+
+   Set `GROQ_API_KEY` to your Groq key. To use the optional MCP servers, set `USE_MCP_POLICY=1` and `USE_MCP_HR=1`. 
+
+4. Create a password for a demo employee and start the app:
+
+   ```cmd
+   python -m scripts.setup_demo_login
+   streamlit run app/streamlit_app.py
+   ```
+
+The login script displays the demo employee emails. Repeat it to set up other employees. The app uses a local demo database; `python -m scripts.seed_db` deletes and recreates that database, so back it up before running that command. For details, see `PROJECT_GUIDE.md`.
